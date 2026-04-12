@@ -20,6 +20,7 @@ REDUNDANT = {
     "senior citizen",    # == (Age >= 65)
     "dependents",        # == (Number of Dependents > 0)
     "referred a friend", # == (Number of Referrals > 0)
+    "total revenue",     # ~0.9 correlation with Total Charges
 }
 
 DROP_SET = ID_COLS | GEOGRAPHY | NEAR_CONSTANT | LEAKY | REDUNDANT
