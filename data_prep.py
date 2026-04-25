@@ -56,6 +56,15 @@ def load_churn():
         if coerced.notna().mean() > 0.9:
             X[col] = coerced
 
+    # Structural NaNs: Offer is null when the customer wasn't offered one,
+    # Internet Type is null when they have no internet service. Encode as
+    # explicit categories so OneHotEncoder treats "no offer" / "no internet"
+    # as their own levels instead of getting filled with the modal category.
+    if "Offer" in X.columns:
+        X["Offer"] = X["Offer"].fillna("No Offer")
+    if "Internet Type" in X.columns:
+        X["Internet Type"] = X["Internet Type"].fillna("No Internet")
+
     numeric_cols = X.select_dtypes(include="number").columns.tolist()
     categorical_cols = X.select_dtypes(exclude="number").columns.tolist()
 
